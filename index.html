@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Janiki Birthday</title>
+<style>
+  body {
+    margin: 0;
+    padding: 0;
+    background: #000;
+    color: #fff;
+    font-family: Arial, sans-serif;
+    text-align: center;
+  }
+  .page {
+    display: none;
+    padding: 30px;
+    min-height: 100vh;
+    box-sizing: border-box;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+  }
+  .pages-wrap{display:flex;flex-direction:column;height:100vh}
+  .active {
+    display: flex;
+    animation: fadeIn .45s ease;
+  }
+  @keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  .photo {
+    width: 85%;
+    max-width:720px;
+    border-radius: 20px;
+    box-shadow: 0 0 20px #ff69b4;
+    margin-top: 20px;
+  }
+  .nextBtn {
+    margin-top: 30px;
+    padding: 12px 25px;
+    background: #ff1493;
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    font-size: 20px;
+    cursor: pointer;
+  }
+  .controls{position:fixed;right:18px;bottom:18px}
+  .dot{width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,0.12);display:inline-block;margin:4px}
+  .dot.active{background:#ff1493}
+  .caption{color:#dfe7f0;margin-top:12px}
+  img.photo{background:linear-gradient(180deg,#061018,#071426)}
+</style>
+</head>
+<body>
+
+<div class="pages-wrap">
+<!-- PAGE 1 -->
+<div class="page" id="p1">
+  <h2>Janikiiii ❤️</h2>
+  <p class="caption">Nuvvu ee page open chesav annte nenu automatic ga smile avuta 😍</p>
+  <button class="nextBtn" onclick="nextPage()">Next ➜</button>
+</div>
+
+<!-- PAGE 4 (Photo 1) -->
+<div class="page" id="p4">
+  <h2>Photo Page 1</h2>
+  <img class="photo" src="https://drive.google.com/uc?export=view&id=1hjjTe9wG1UirSEu6lVxi8s_rdH8vCF8G" alt="Photo 1" onerror="this.style.display='none'" />
+  <p class="caption">Idi chusi nenu em anukuntaa? ❤️🔥</p>
+  <button class="nextBtn" onclick="nextPage()">Next ➜</button>
+</div>
+
+<!-- PAGE 6 (Photo 2) -->
+<div class="page" id="p6">
+  <h2>Photo Page 2</h2>
+  <img class="photo" src="https://drive.google.com/uc?export=view&id=1hjjTe9wG1UirSEu6lVxi8s_rdH8vCF8G" alt="Photo 2" onerror="this.style.display='none'" />
+  <p class="caption">Ultra dangerous level attractive 😭🔥</p>
+  <button class="nextBtn" onclick="nextPage()">Next ➜</button>
+</div>
+
+<!-- PAGE 8 (Photo 3) -->
+<div class="page" id="p8">
+  <h2>Photo Page 3</h2>
+  <img class="photo" src="https://drive.google.com/uc?export=view&id=1RmIqzL-mYTT5HH2XUmpVy4SpCkVbHYNJ" alt="Photo 3" onerror="this.style.display='none'" />
+  <p class="caption">Na heart 💗💗💗</p>
+  <button class="nextBtn" onclick="nextPage()">Next ➜</button>
+</div>
+
+<!-- PAGE 11 (Photo 4) -->
+<div class="page" id="p11">
+  <h2>Photo Page 4</h2>
+  <img class="photo" src="https://drive.google.com/uc?export=view&id=1MOPVH03vHwoLYi7SdSugbCyLN4ZJ0Rkn" alt="Photo 4" onerror="this.style.display='none'" />
+  <p class="caption">Simple… cute… heart-stealing.</p>
+  <button class="nextBtn" onclick="nextPage()">Next ➜</button>
+</div>
+
+<!-- PAGE 13 (Photo 5) -->
+<div class="page" id="p13">
+  <h2>Photo Page 5</h2>
+  <img class="photo" src="https://drive.google.com/uc?export=view&id=1nkid7cQ8JWL1Qwo-_18bd0oKeHivKeAh" alt="Photo 5" onerror="this.style.display='none'" />
+  <p class="caption">Ninnu chuste… nammakam lose avvakunda chusukovali 🥺</p>
+  <button class="nextBtn" onclick="nextPage()">Next ➜</button>
+</div>
+</div>
+
+<div class="controls" id="controls"></div>
+
+<script>
+// Use explicit list of page IDs (order matters). This avoids numeric gaps and fixes the null classList error.
+const pageIds = ['p1','p4','p6','p8','p11','p13'];
+let idx = 0; // current index into pageIds
+
+function showPage(index){
+  // bounds safety
+  if(index < 0) index = 0;
+  if(index >= pageIds.length) index = pageIds.length - 1;
+  // hide all
+  pageIds.forEach(id => { const el = document.getElementById(id); if(el) el.classList.remove('active'); });
+  const activeId = pageIds[index];
+  const activeEl = document.getElementById(activeId);
+  if(activeEl) activeEl.classList.add('active');
+  idx = index;
+  renderDots();
+}
+
+function nextPage(){
+  const next = (idx + 1) % pageIds.length;
+  showPage(next);
+}
+
+function prevPage(){
+  const prev = (idx - 1 + pageIds.length) % pageIds.length;
+  showPage(prev);
+}
+
+// render small dots for navigation
+function renderDots(){
+  const container = document.getElementById('controls');
+  container.innerHTML = '';
+  pageIds.forEach((id,i)=>{
+    const d = document.createElement('span');
+    d.className = 'dot' + (i===idx? ' active' : '');
+    d.title = `Page ${i+1}`;
+    d.onclick = ()=> showPage(i);
+    container.appendChild(d);
+  });
+}
+
+// keyboard navigation
+window.addEventListener('keydown', (e)=>{
+  if(e.key === 'ArrowRight' || e.key === 'Enter') nextPage();
+  if(e.key === 'ArrowLeft') prevPage();
+});
+
+// prevent errors on missing elements
+window.addEventListener('load', ()=>{
+  // ensure all referenced elements exist
+  const missing = pageIds.filter(id => !document.getElementById(id));
+  if(missing.length){
+    console.warn('Missing pages:', missing);
+    // remove missing ones from list
+    for(const m of missing){ const idxMissing = pageIds.indexOf(m); if(idxMissing>=0) pageIds.splice(idxMissing,1); }
+  }
+  // if no pages left, create a fallback
+  if(pageIds.length === 0){
+    const body = document.body;
+    body.innerHTML = '<div style="padding:40px;color:#fff">No pages found — please check HTML.</div>';
+    return;
+  }
+  showPage(0);
+});
+</script>
+
+</body>
+</html>
